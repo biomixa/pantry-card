@@ -1,0 +1,9 @@
+<ul class="list">
+  {% for page in pages %}
+  <li>
+    <h2><a href="{{ page.permalink | safe }}">{{ page.title }}</a></h2>
+    <span class="when">{% if page.extra.total_minutes %}{{ page.extra.total_minutes }} min{% endif %}</span>
+    {% if page.description %}<p>{{ page.description }}</p>{% endif %}
+  </li>
+  {% endfor %}
+</ul>

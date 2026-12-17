@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ section.title }} | {{ config.title }}{% endblock title %}
+{% block content %}
+<h1>{{ section.title }}</h1>
+{% if section.description %}<p class="lede">{{ section.description }}</p>{% endif %}
+{{ section.content | safe }}
+{% if paginator %}{% set pages = paginator.pages %}{% else %}{% set pages = section.pages %}{% endif %}
+{% include "partials/list.html" %}
+{% if paginator %}
+<nav class="pager" aria-label="Pages">
+  <span>{% if paginator.previous %}<a href="{{ paginator.previous | safe }}">Newer recipes</a>{% endif %}</span>
+  <span>{% if paginator.next %}<a href="{{ paginator.next | safe }}">Older recipes</a>{% endif %}</span>
+</nav>
+{% endif %}
+{% endblock content %}

@@ -1,0 +1,11 @@
+name = "pantry-card"
+description = "A recipe theme with a servings scaler, Nutrition Facts panel, Recipe structured data and a clean one-page print view"
+license = "MIT"
+homepage = "https://github.com/biomixa/pantry-card"
+min_version = "0.23.0"
+
+[extra]
+
+[author]
+name = "BIOMIXA"
+homepage = "https://biomixa.com"

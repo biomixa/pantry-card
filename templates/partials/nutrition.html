@@ -1,0 +1,55 @@
+{% set n = page.extra.nutrition %}
+<section class="panel" aria-label="Nutrition Facts">
+  <h2>Nutrition Facts</h2>
+  {% if page.extra.servings %}<p>{{ page.extra.servings }} servings per recipe</p>{% endif %}
+  {% if n.serving %}<p><strong>Serving size {{ n.serving }}</strong></p>{% endif %}
+  {% set cal = n.calories | default(value=0) %}
+  {% if cal < 5 %}{% set cals = 0 %}
+  {% elif cal <= 50 %}{% set q = cal / 5 %}{% set w = q | round | int %}{% set cals = w * 5 %}
+  {% else %}{% set q = cal / 10 %}{% set w = q | round | int %}{% set cals = w * 10 %}{% endif %}
+  <p class="cal"><span>Calories</span><span>{{ cals }}</span></p>
+  <p class="dv">% Daily Value*</p>
+  <table>
+    {% if n.fat is defined %}
+      {% set label = "Total Fat" %}{% set amount = n.fat %}{% set unit = "g" %}{% set dv = 78 %}{% set kind = "fat" %}{% set sub = false %}
+      {% include "partials/nutrient.html" %}
+    {% endif %}
+    {% if n.saturated_fat is defined %}
+      {% set label = "Saturated Fat" %}{% set amount = n.saturated_fat %}{% set unit = "g" %}{% set dv = 20 %}{% set kind = "fat" %}{% set sub = true %}
+      {% include "partials/nutrient.html" %}
+    {% endif %}
+    {% if n.trans_fat is defined %}
+      {% set label = "Trans Fat" %}{% set amount = n.trans_fat %}{% set unit = "g" %}{% set dv = 0 %}{% set kind = "fat" %}{% set sub = true %}
+      {% include "partials/nutrient.html" %}
+    {% endif %}
+    {% if n.cholesterol is defined %}
+      {% set label = "Cholesterol" %}{% set amount = n.cholesterol %}{% set unit = "mg" %}{% set dv = 300 %}{% set kind = "cholesterol" %}{% set sub = false %}
+      {% include "partials/nutrient.html" %}
+    {% endif %}
+    {% if n.sodium is defined %}
+      {% set label = "Sodium" %}{% set amount = n.sodium %}{% set unit = "mg" %}{% set dv = 2300 %}{% set kind = "sodium" %}{% set sub = false %}
+      {% include "partials/nutrient.html" %}
+    {% endif %}
+    {% if n.carbs is defined %}
+      {% set label = "Total Carbohydrate" %}{% set amount = n.carbs %}{% set unit = "g" %}{% set dv = 275 %}{% set kind = "gram" %}{% set sub = false %}
+      {% include "partials/nutrient.html" %}
+    {% endif %}
+    {% if n.fiber is defined %}
+      {% set label = "Dietary Fiber" %}{% set amount = n.fiber %}{% set unit = "g" %}{% set dv = 28 %}{% set kind = "gram" %}{% set sub = true %}
+      {% include "partials/nutrient.html" %}
+    {% endif %}
+    {% if n.sugars is defined %}
+      {% set label = "Total Sugars" %}{% set amount = n.sugars %}{% set unit = "g" %}{% set dv = 0 %}{% set kind = "gram" %}{% set sub = true %}
+      {% include "partials/nutrient.html" %}
+    {% endif %}
+    {% if n.added_sugars is defined %}
+      {% set label = "Added Sugars" %}{% set amount = n.added_sugars %}{% set unit = "g" %}{% set dv = 50 %}{% set kind = "gram" %}{% set sub = true %}
+      {% include "partials/nutrient.html" %}
+    {% endif %}
+    {% if n.protein is defined %}
+      {% set label = "Protein" %}{% set amount = n.protein %}{% set unit = "g" %}{% set dv = 0 %}{% set kind = "gram" %}{% set sub = false %}
+      {% include "partials/nutrient.html" %}
+    {% endif %}
+  </table>
+  <p class="note">* Percent Daily Values are based on a 2,000 calorie diet. Amounts are rounded the way US labels round them (21 CFR 101.9).</p>
+</section>

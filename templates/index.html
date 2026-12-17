@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ section.title | default(value=config.title) }}</h1>
+{% if section.description %}<p class="lede">{{ section.description }}</p>{% endif %}
+{{ section.content | safe }}
+{% set recipes = get_section(path="recipes/_index.md") %}
+{% set pages = recipes.pages %}
+{% include "partials/list.html" %}
+{% endblock content %}

@@ -1,0 +1,23 @@
+base_url = "https://example.com"
+title = "Pantry Card"
+description = "Small-batch recipes with honest numbers"
+compile_sass = true
+build_search_index = false
+generate_feeds = true
+feed_filenames = ["atom.xml"]
+
+taxonomies = [{ name = "tags", feed = false }]
+
+[markdown]
+smart_punctuation = true
+
+[extra]
+# Links in the header. Use "@/..." for internal pages.
+menu = [
+  { name = "Recipes", url = "@/recipes/_index.md" },
+  { name = "About", url = "@/about.md" },
+]
+# Text at the bottom of every page (Markdown).
+footer = "Nutrition values are estimates worked out from ingredient labels."
+# Show the small theme credit in the footer.
+show_credit = true

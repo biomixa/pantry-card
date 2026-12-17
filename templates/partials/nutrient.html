@@ -1,0 +1,19 @@
+{# Needs: label, amount, unit, dv (0 = no daily value), kind ("fat", "gram", "sodium", "cholesterol"), sub #}
+{% if kind == "sodium" %}
+  {% if amount < 5 %}{% set shown = 0 %}
+  {% elif amount <= 140 %}{% set q = amount / 5 %}{% set w = q | round | int %}{% set shown = w * 5 %}
+  {% else %}{% set q = amount / 10 %}{% set w = q | round | int %}{% set shown = w * 10 %}{% endif %}
+{% elif kind == "cholesterol" %}
+  {% if amount < 2 %}{% set shown = 0 %}{% else %}{% set q = amount / 5 %}{% set w = q | round | int %}{% set shown = w * 5 %}{% endif %}
+{% elif kind == "fat" and amount < 5 %}
+  {% if amount < 0.5 %}{% set shown = 0 %}{% else %}{% set q = amount * 2 %}{% set w = q | round | int %}{% if w % 2 == 0 %}{% set half = w / 2 %}{% set shown = half | int %}{% else %}{% set shown = w / 2 %}{% endif %}{% endif %}
+{% else %}
+  {% if amount < 0.5 %}{% set shown = 0 %}{% else %}{% set shown = amount | round | int %}{% endif %}
+{% endif %}
+<tr{% if sub %} class="sub"{% endif %}>
+  <th scope="row">{% if sub %}{{ label }}{% else %}<b>{{ label }}</b>{% endif %}
+    {% if kind == "gram" and amount >= 0.5 and amount < 1 %}less than 1{{ unit }}
+    {% elif kind == "cholesterol" and amount >= 2 and amount <= 5 %}less than 5{{ unit }}
+    {% else %}{{ shown }}{{ unit }}{% endif %}</th>
+  <td>{% if dv > 0 %}{% set p = amount * 100 / dv %}{{ p | round | int }}%{% endif %}</td>
+</tr>

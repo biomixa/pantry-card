@@ -1,0 +1,24 @@
+{% set r = page.extra %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Recipe",
+  "name": {{ page.title | json_encode | safe }},
+  "url": {{ page.permalink | json_encode | safe }},
+  {% if page.description %}"description": {{ page.description | json_encode | safe }},{% endif %}
+  {% if page.date %}"datePublished": {{ page.date | json_encode | safe }},{% endif %}
+  {% if r.author %}"author": { "@type": "Person", "name": {{ r.author | json_encode | safe }} },{% endif %}
+  {% if r.image %}"image": {{ get_url(path=r.image) | json_encode | safe }},{% endif %}
+  {% if r.prep_minutes %}"prepTime": "PT{{ r.prep_minutes }}M",{% endif %}
+  {% if r.cook_minutes %}"cookTime": "PT{{ r.cook_minutes }}M",{% endif %}
+  {% if r.total_minutes %}"totalTime": "PT{{ r.total_minutes }}M",{% endif %}
+  {% if r.nutrition %}"nutrition": {
+    "@type": "NutritionInformation",
+    {% if r.nutrition.serving %}"servingSize": {{ r.nutrition.serving | json_encode | safe }},{% endif %}
+    "calories": "{{ r.nutrition.calories | default(value=0) }} calories"
+  },{% endif %}
+  {% if r.steps %}"recipeInstructions": [{% for s in r.steps %}{ "@type": "HowToStep", "text": {{ s | json_encode | safe }} }{% if not loop.last %}, {% endif %}{% endfor %}],{% endif %}
+  {% if r.servings %}"recipeYield": "{{ r.servings }} servings",{% endif %}
+  "recipeIngredient": [{% for i in r.ingredients %}{% if i.unit %}{% set line = i.qty ~ " " ~ i.unit ~ " " ~ i.name %}{% elif i.qty %}{% set line = i.qty ~ " " ~ i.name %}{% else %}{% set line = i.name %}{% endif %}{{ line | json_encode | safe }}{% if not loop.last %}, {% endif %}{% endfor %}]
+}
+</script>

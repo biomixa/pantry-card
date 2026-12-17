@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} | {{ config.title }}{% endblock title %}
+{% block description %}{{ page.description | default(value=config.description) }}{% endblock description %}
+{% block head %}{% include "partials/jsonld.html" %}{% endblock head %}
+{% block content %}
+{% set r = page.extra %}
+<article>
+  <h1>{{ page.title }}</h1>
+  {% if page.description %}<p class="lede">{{ page.description }}</p>{% endif %}
+  <dl class="facts">
+    {% if r.prep_minutes %}<div><dt>Hands-on</dt><dd>{{ r.prep_minutes }} min</dd></div>{% endif %}
+    {% if r.cook_minutes %}<div><dt>Cooking</dt><dd>{{ r.cook_minutes }} min</dd></div>{% endif %}
+    {% if r.total_minutes %}<div><dt>Total</dt><dd>{{ r.total_minutes }} min</dd></div>{% endif %}
+    {% if r.yield %}<div><dt>Makes</dt><dd>{{ r.yield }}</dd></div>{% endif %}
+  </dl>
+  <div class="recipe">
+    <div>
+      <section class="card" aria-labelledby="ing">
+        <h2 id="ing">Ingredients</h2>
+        {% if r.servings %}
+        <div class="scale" data-servings="{{ r.servings }}">
+          <button type="button" data-step="-1" aria-label="One serving less" hidden>&minus;</button>
+          <output aria-live="polite">{{ r.servings }} servings</output>
+          <button type="button" data-step="1" aria-label="One serving more" hidden>+</button>
+        </div>
+        {% endif %}
+        <ul class="ingredients">
+          {% for i in r.ingredients %}
+          <li>
+            <b{% if i.qty %} data-qty="{{ i.qty }}" data-unit="{{ i.unit | default(value='') }}"{% endif %}>{% if i.qty %}{{ i.qty }} {{ i.unit | default(value="") }}{% endif %}</b>
+            <span>{{ i.name }}{% if i.note %}<small>{{ i.note }}</small>{% endif %}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% if r.nutrition %}{% include "partials/nutrition.html" %}{% endif %}
+    </div>
+    <div class="method">
+      {{ page.content | safe }}
+      {% if page.taxonomies.tags %}
+      <ul class="tags">
+        {% for tag in page.taxonomies.tags %}<li><a href="{{ get_taxonomy_url(kind='tags', name=tag) | safe }}">{{ tag }}</a></li>{% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+  </div>
+</article>
+{% endblock content %}
+{% block scripts %}<script src="{{ get_url(path='scale.js', cachebust=true) | safe }}" defer></script>{% endblock scripts %}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ config.title }}{% endblock title %}</title>
+  <meta name="description" content="{% block description %}{{ config.description }}{% endblock description %}">
+  {% if current_url %}<link rel="canonical" href="{{ current_url | safe }}">{% endif %}
+  <link rel="stylesheet" href="{{ get_url(path='pantry.css', cachebust=true) | safe }}">
+  {% if config.generate_feeds %}<link rel="alternate" type="application/atom+xml" title="{{ config.title }}" href="{{ get_url(path='atom.xml') | safe }}">{% endif %}
+  {% block head %}{% endblock head %}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="{{ config.base_url | safe }}/">{{ config.title }}</a>
+      {% if config.extra.menu %}
+      <nav aria-label="Main">
+        {% for item in config.extra.menu %}
+        {% if item.url is starting_with(pat="@/") %}
+        <a href="{{ get_url(path=item.url) | safe }}">{{ item.name }}</a>
+        {% else %}
+        <a href="{{ item.url | safe }}">{{ item.name }}</a>
+        {% endif %}
+        {% endfor %}
+      </nav>
+      {% endif %}
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    {% block content %}{% endblock content %}
+  </main>
+  <footer class="bottom">
+    <div class="wrap">
+      {% if config.extra.footer %}<p>{{ config.extra.footer | markdown(inline=true) | safe }}</p>{% endif %}
+      {% if config.extra.show_credit %}<p>Theme: <a href="https://github.com/biomixa/pantry-card">Pantry Card</a></p>{% endif %}
+    </div>
+  </footer>
+  {% block scripts %}{% endblock scripts %}
+</body>
+</html>
